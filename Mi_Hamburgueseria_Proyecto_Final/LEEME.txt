@@ -1,0 +1,26 @@
+MI HAMBURGUESERIA - PROYECTO FINAL
+
+REQUISITOS:
+- Node.js instalado
+- Visual Studio Code recomendado
+- Conexion a internet para cargar Vue, Bootstrap y Chart.js desde sus CDN
+
+COMO EJECUTAR:
+1. Abre esta carpeta en Visual Studio Code.
+2. Abre Terminal > New Terminal.
+3. Ejecuta: npm install
+4. Ejecuta: npm start
+5. Abre http://localhost:3000 en el navegador.
+
+FRAMEWORK:
+Se utiliza Vue 3 mediante CDN. Vue controla la lista de productos obtenida desde
+/api/menu, el filtro por categoria, el carrito/contador y el formulario de contacto.
+
+API:
+GET  /api/menu
+POST /api/contacto
+GET  /api/mensajes
+
+NOTA:
+Los mensajes del formulario se guardan temporalmente en memoria y se borran al
+apagar el servidor. El proyecto es una demostracion academica.

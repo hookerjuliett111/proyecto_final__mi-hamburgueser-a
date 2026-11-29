@@ -1,0 +1,12 @@
+{
+  "name": "mi-hamburgueseria",
+  "version": "1.0.0",
+  "description": "Proyecto final de Programacion Web I: Express, Vue, Bootstrap, Chart.js, Git y GitHub",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

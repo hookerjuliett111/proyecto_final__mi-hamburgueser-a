@@ -1,0 +1,34 @@
+GUIA PARA EXPLICAR EL PROYECTO (8 A 10 MINUTOS)
+
+1. Presento Mi Hamburguesería. Tiene inicio, información del negocio, menú,
+   servicios, video, gráfico de precios y formulario de contacto.
+2. El servidor está hecho con Node.js y Express. Express entrega la página y
+   ofrece GET /api/menu para consultar los productos y POST /api/contacto
+   para recibir los mensajes.
+3. Investigué Vue y React:
+   - Vue: mantenido por el equipo/comunidad de Vue. Es progresivo y permite
+     construir interfaces con componentes y datos reactivos. Se puede empezar
+     con CDN o con herramientas de proyecto. Ventaja: integración gradual y
+     curva de aprendizaje accesible. Limitación: en proyectos grandes hay que
+     organizar bien componentes, estado y herramientas.
+   - React: mantenido por Meta y la comunidad. Es una biblioteca para crear
+     interfaces mediante componentes. Se puede iniciar con herramientas como
+     Vite o integrarlo en un proyecto. Ventaja: ecosistema amplio y reutilización
+     de componentes. Limitación: para una aplicación completa suele requerir
+     elegir herramientas adicionales.
+4. Elegí Vue porque pude incorporarlo directamente a la página existente sin
+   rehacer Express. Vue carga los productos desde /api/menu, filtra por
+   categoría, actualiza el contador y total del pedido y controla el formulario.
+5. Git guarda el historial de cambios en la computadora mediante commits.
+   GitHub aloja el repositorio en internet. Mostraré el repositorio público y
+   los commits hechos desde la terminal.
+6. Mostrar la página en pantalla ancha y luego en pantalla angosta.
+
+FUENTES PARA ESTUDIAR Y MENCIONAR:
+- Vue: https://vuejs.org/guide/introduction.html
+- React: https://react.dev/learn
+- Git: https://git-scm.com/docs
+- GitHub: https://docs.github.com/
+
+IMPORTANTE: Ajusta esta explicación a lo que realmente hayas hecho y probado.
+No digas que ya subiste el proyecto a GitHub hasta completar los comandos.

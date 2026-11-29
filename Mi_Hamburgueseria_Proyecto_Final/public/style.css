@@ -1,0 +1,21 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap');
+:root{--dark:#171717;--orange:#f5a623;--cream:#fff9ef;--muted:#6c6c6c}
+*{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;color:var(--dark);padding-top:66px}
+.navbar{background:rgba(20,20,20,.97);box-shadow:0 4px 18px #0002}
+.navbar-brand{letter-spacing:.8px}.navbar-brand i{color:var(--orange)}
+.nav-link{font-weight:600}.nav-link:hover{color:var(--orange)!important}
+.btn-warning{background:var(--orange);border-color:var(--orange);color:#171717}.btn-warning:hover{background:#ffc04d;border-color:#ffc04d}
+.hero-section{min-height:650px;background:linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.38)),url('iinicio.jpeg') center/cover no-repeat;color:white}
+.hero-content h1{font-family:'Oswald',sans-serif;font-size:clamp(3.2rem,7vw,6rem);line-height:1.03;text-transform:uppercase;font-weight:700}
+.hero-content h1 span{color:var(--orange)}.hero-content p{max-width:540px;color:#eee}.eyebrow,.section-kicker{font-size:.78rem;letter-spacing:2px;font-weight:800;color:#d88b00}
+.eyebrow{color:var(--orange)}.section-pad{padding:88px 0}.section-title{font-family:'Oswald',sans-serif;font-size:clamp(2.2rem,4vw,3.3rem);text-transform:uppercase;margin:8px 0 14px}.section-subtitle{color:var(--muted)}
+.about-img{width:100%;max-height:420px;object-fit:cover}.mini-feature{background:var(--cream);padding:18px;border-radius:14px;height:100%}.mini-feature i{display:block;color:#d88b00;font-size:1.5rem;margin-bottom:8px}.mini-feature strong,.mini-feature small{display:block}.mini-feature small{color:var(--muted)}
+.menu-section{background:var(--cream)}.filter-btn{border:1px solid #ddd;background:white;border-radius:30px;padding:9px 20px;font-weight:700}.filter-btn.active,.filter-btn:hover{background:var(--dark);color:white;border-color:var(--dark)}
+.product-card{background:white;border-radius:18px;overflow:hidden;box-shadow:0 8px 24px #0000000d;transition:transform .2s,box-shadow .2s}.product-card:hover{transform:translateY(-5px);box-shadow:0 14px 30px #00000018}.product-image{height:190px;position:relative;background:#eee}.product-image img{width:100%;height:100%;object-fit:cover}.price-tag{position:absolute;right:12px;top:12px;background:var(--orange);padding:7px 12px;border-radius:30px;font-weight:800}.product-category{font-size:.7rem;text-transform:uppercase;letter-spacing:1px;color:#b87500;font-weight:800}.product-card h3{font-size:1.15rem;font-weight:800;margin:5px 0}
+.order-summary{background:white;border:1px solid #eee;border-radius:16px;padding:18px 22px;display:flex;justify-content:space-between;align-items:center}.order-summary i{color:#d88b00}
+.service-card{text-align:center;padding:32px 22px;border:1px solid #eee;border-radius:18px;height:100%;box-shadow:0 8px 22px #00000008}.service-card i{font-size:2.4rem;color:#d88b00}.service-card h3{font-size:1.2rem;font-weight:800;margin:15px 0 8px}.service-card p{color:var(--muted);margin:0}
+.video-section{background:var(--cream)}.business-video{width:min(100%,850px);max-height:480px;border-radius:18px;background:#111;box-shadow:0 12px 30px #0002}.chart-wrap{max-width:850px;margin:auto;background:white;padding:24px;border-radius:18px;min-height:300px}
+.contact-section{background:#1b1b1b;color:white}.contact-section p{color:#ddd}.contact-section .section-title{color:white}.contact-form{background:white;color:var(--dark);padding:28px;border-radius:18px}.form-control{padding:12px;border-color:#ddd}.form-control:focus{border-color:var(--orange);box-shadow:0 0 0 .2rem #f5a62333}.audio-control{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px solid #555;border-radius:14px;padding:16px}
+.footer{background:#101010;color:#bbb;padding:34px 0}.footer .navbar-brand{color:white}.footer small{font-size:.78rem}
+@media(max-width:767px){.hero-section{min-height:570px;background-position:60% center}.hero-content .min-vh-100{min-height:570px!important}.section-pad{padding:64px 0}.product-image{height:210px}.contact-form{padding:20px}.order-summary{padding:15px}.chart-wrap{padding:12px}}

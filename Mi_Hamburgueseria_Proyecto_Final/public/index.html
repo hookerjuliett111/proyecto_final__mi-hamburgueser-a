@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mi Hamburguesería: hamburguesas, acompañamientos y buen sabor.">
+  <title>Mi Hamburguesería | Sabor que se disfruta</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="#inicio"><i class="bi bi-fire"></i> MI HAMBURGUESERÍA</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNav" aria-label="Abrir menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menuNav">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="#nosotros">Nosotros</a></li>
+            <li class="nav-item"><a class="nav-link" href="#menu">Menú</a></li>
+            <li class="nav-item"><a class="nav-link" href="#servicios">Servicios</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+            <li class="nav-item ms-lg-3"><a class="btn btn-warning btn-sm fw-bold" href="#menu"><i class="bi bi-bag"></i> Pedido <span class="badge text-bg-dark">{{ totalItems }}</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <header id="inicio" class="hero-section">
+      <div class="container hero-content">
+        <div class="row align-items-center min-vh-100">
+          <div class="col-lg-7">
+            <span class="eyebrow"><i class="bi bi-star-fill"></i> HECHAS CON SABOR</span>
+            <h1>Una hamburguesa<br><span>que lo cambia todo.</span></h1>
+            <p class="lead mt-3">Ingredientes frescos, carne jugosa y ese sabor que siempre provoca volver.</p>
+            <a class="btn btn-warning btn-lg mt-3 fw-bold" href="#menu">Explorar menú <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section id="nosotros" class="section-pad">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <img class="img-fluid rounded-4 shadow-lg about-img" src="iinicio.jpeg" alt="Hamburguesa de la casa">
+          </div>
+          <div class="col-lg-6">
+            <span class="section-kicker">QUIÉNES SOMOS</span>
+            <h2 class="section-title">El buen sabor está en los detalles.</h2>
+            <p>En Mi Hamburguesería preparamos cada pedido con dedicación. Combinamos ingredientes seleccionados, recetas deliciosas y atención cercana para que disfrutes cada bocado.</p>
+            <div class="row g-3 mt-3">
+              <div class="col-6"><div class="mini-feature"><i class="bi bi-heart-fill"></i><strong>Hecho con cariño</strong><small>Calidad en cada pedido</small></div></div>
+              <div class="col-6"><div class="mini-feature"><i class="bi bi-lightning-charge-fill"></i><strong>Buen servicio</strong><small>Atención con rapidez</small></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu" class="section-pad menu-section">
+      <div class="container">
+        <div class="text-center mb-4">
+          <span class="section-kicker">PARA DISFRUTAR</span>
+          <h2 class="section-title">Nuestro menú</h2>
+          <p class="section-subtitle">Elige tu favorito y agrégalo a tu pedido.</p>
+        </div>
+
+        <!-- Vue controla el filtro y dibuja los productos recibidos desde Express. -->
+        <div class="d-flex flex-wrap justify-content-center gap-2 mb-4">
+          <button v-for="cat in categorias" :key="cat" class="btn filter-btn"
+                  :class="{ active: categoriaActiva === cat }" @click="categoriaActiva = cat">
+            {{ cat }}
+          </button>
+        </div>
+
+        <div v-if="cargando" class="text-center py-5"><div class="spinner-border text-warning"></div><p class="mt-2">Cargando menú...</p></div>
+        <div v-else-if="errorMenu" class="alert alert-danger text-center">{{ errorMenu }}</div>
+        <div v-else class="row g-4">
+          <div class="col-sm-6 col-lg-3" v-for="producto in productosFiltrados" :key="producto.id">
+            <article class="product-card h-100">
+              <div class="product-image">
+                <img :src="imagenProducto(producto.id)" :alt="producto.nombre">
+                <span class="price-tag">${{ Number(producto.precio).toFixed(2) }}</span>
+              </div>
+              <div class="p-3 d-flex flex-column">
+                <span class="product-category">{{ producto.categoria }}</span>
+                <h3>{{ producto.nombre }}</h3>
+                <p class="text-muted small flex-grow-1">{{ producto.descripcion }}</p>
+                <button class="btn btn-dark w-100" @click="agregarAlPedido(producto)">
+                  <i class="bi bi-plus-circle"></i> Agregar al pedido
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="order-summary mt-4">
+          <div><strong><i class="bi bi-bag-check"></i> Tu pedido</strong><small class="d-block text-muted">{{ totalItems }} producto(s) agregado(s)</small></div>
+          <div class="text-end"><strong class="fs-4">${{ totalPedido.toFixed(2) }}</strong><small class="d-block text-muted">Total estimado</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicios" class="section-pad">
+      <div class="container">
+        <div class="text-center mb-5"><span class="section-kicker">MÁS QUE HAMBURGUESAS</span><h2 class="section-title">Lo que ofrecemos</h2></div>
+        <div class="row g-4">
+          <div class="col-md-4"><div class="service-card"><i class="bi bi-basket2-fill"></i><h3>Menú variado</h3><p>Opciones deliciosas para diferentes gustos.</p></div></div>
+          <div class="col-md-4"><div class="service-card"><i class="bi bi-clock-fill"></i><h3>Atención rápida</h3><p>Preparamos tu pedido con dedicación.</p></div></div>
+          <div class="col-md-4"><div class="service-card"><i class="bi bi-emoji-smile-fill"></i><h3>Buen ambiente</h3><p>Un espacio para compartir y disfrutar.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="video-section section-pad">
+      <div class="container text-center">
+        <span class="section-kicker">CONÓCENOS</span><h2 class="section-title">Así se vive el sabor</h2>
+        <video class="business-video mt-3" controls preload="metadata">
+          <source src="video de negocio.mp4" type="video/mp4">
+          Tu navegador no puede reproducir este video.
+        </video>
+      </div>
+    </section>
+
+    <section class="section-pad stats-section">
+      <div class="container">
+        <div class="text-center mb-4"><span class="section-kicker">NUESTRO MENÚ</span><h2 class="section-title">Precios de nuestros productos</h2></div>
+        <div class="chart-wrap"><canvas id="menuChart"></canvas></div>
+      </div>
+    </section>
+
+    <section id="contacto" class="section-pad contact-section">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-5">
+            <span class="section-kicker">HABLEMOS</span><h2 class="section-title">¿Tienes alguna consulta?</h2>
+            <p>Escríbenos. Nos encantará recibir tus comentarios.</p>
+            <p><i class="bi bi-envelope-fill text-warning me-2"></i> contacto@mihamburgueseria.com</p>
+            <p><i class="bi bi-geo-alt-fill text-warning me-2"></i> Panamá</p>
+            <div class="audio-control mt-4">
+              <div><strong><i class="bi bi-music-note-beamed"></i> Música de ambiente</strong><small class="d-block text-muted">Reproduce o pausa la música.</small></div>
+              <audio id="musica" src="musica.mp3" loop></audio>
+              <button class="btn btn-outline-warning" @click="alternarMusica"><i :class="musicaActiva ? 'bi bi-pause-fill' : 'bi bi-play-fill'"></i> {{ musicaActiva ? 'Pausar' : 'Reproducir' }}</button>
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <!-- Vue valida y envía el formulario a la API de Express. -->
+            <form class="contact-form" @submit.prevent="enviarContacto">
+              <div class="mb-3"><label for="nombre" class="form-label">Nombre</label><input id="nombre" class="form-control" v-model.trim="form.nombre" required maxlength="80" placeholder="Tu nombre"></div>
+              <div class="mb-3"><label for="correo" class="form-label">Correo electrónico</label><input id="correo" type="email" class="form-control" v-model.trim="form.correo" required placeholder="tucorreo@ejemplo.com"></div>
+              <div class="mb-3"><label for="mensaje" class="form-label">Mensaje</label><textarea id="mensaje" class="form-control" rows="4" v-model.trim="form.mensaje" required maxlength="500" placeholder="Escribe tu mensaje"></textarea></div>
+              <button class="btn btn-warning fw-bold" type="submit" :disabled="enviando">{{ enviando ? 'Enviando...' : 'Enviar mensaje' }} <i class="bi bi-send"></i></button>
+              <div v-if="respuestaContacto" class="alert mt-3 mb-0" :class="contactoError ? 'alert-danger' : 'alert-success'" role="status">{{ respuestaContacto }}</div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer text-center">
+      <div class="container"><a class="navbar-brand fw-bold" href="#inicio">MI HAMBURGUESERÍA</a><p class="mb-1 mt-2">Sabor que se disfruta.</p><small>© 2026 Mi Hamburguesería · Proyecto académico INF 122</small></div>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.global.prod.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.1/dist/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
